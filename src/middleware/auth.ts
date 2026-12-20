@@ -82,12 +82,12 @@ export const auth = (...requiredRoles: string[]) => {
         return;
       }
 
-      req.user = {
-        id: decoded.id,
-        name: decoded.name,
-        email: decoded.email,
-        role: decoded.role,
-      };
+     req.user = {
+       id: user.id,
+       name: user.name,
+       email: user.email,
+       role: user.role,
+     };
 
       next();
     } catch (err: any) {

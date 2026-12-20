@@ -11,8 +11,38 @@ import bookingRouter from "./modules/booking/booking.routes";
 import userRouter from "./modules/user/user.route";
 import reviewRouter from "./modules/review/review.routes";
 import paymentRouter from "./modules/payment/payment.route";
+import config from "./config";
+import cors from "cors";
 
 const app: Application = express();
+
+// const allowedOrigins = [
+//   "http://localhost:3000",
+//   "http://localhost:5000",
+//   "http://127.0.0.1:3000",
+//   "https://assignment-04-rho.vercel.app/",
+//   config.CLIENT_URL,
+// ];
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+  config.CLIENT_URL,
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PATCH", "DELETE", "PUT", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 
 app.use("/api/payment/webhook", express.raw({ type: "application/json" }));
 
