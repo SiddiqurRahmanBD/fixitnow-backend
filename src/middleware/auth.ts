@@ -82,12 +82,12 @@ export const auth = (...requiredRoles: string[]) => {
         return;
       }
 
-     req.user = {
-       id: user.id,
-       name: user.name,
-       email: user.email,
-       role: user.role,
-     };
+      req.user = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      };
 
       next();
     } catch (err: any) {
@@ -105,4 +105,3 @@ export const auth = (...requiredRoles: string[]) => {
     }
   };
 };
-

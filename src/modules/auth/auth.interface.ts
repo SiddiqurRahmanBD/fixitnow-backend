@@ -1,10 +1,10 @@
-import type { Role } from "../../../prisma/generated/prisma/enums";
+// import type { Role } from "../../../prisma/generated/prisma/enums";
 
 export interface RegisterUserPayload {
   name: string;
   email: string;
   password: string;
-  role: Role;
+  role: "CUSTOMER" | "TECHNICIAN";
 }
 
 export interface LoginUserPayload {

@@ -2,7 +2,14 @@ import { catchAsync } from "../../utils/catch-async";
 import type { Request, Response } from "express";
 import { sendResponse } from "../../utils/send-response";
 import httpStatus from "http-status";
-import { createCategoryInDB, getAllBookingsFromDB, getAllCategoriesFromDB, getAllUsersFromDB, updateUserStatusInDB } from "./admin.service";
+import {
+  createCategoryInDB,
+  getAdminDashboardStatsFromDB,
+  getAllBookingsFromDB,
+  getAllCategoriesFromDB,
+  getAllUsersFromDB,
+  updateUserStatusInDB,
+} from "./admin.service";
 import { AppError } from "../../utils/app-error";
 
 export const getAllUsers = catchAsync(async (req: Request, res: Response) => {
@@ -19,11 +26,10 @@ export const updateUserStatus = catchAsync(
   async (req: Request, res: Response) => {
     const { id } = req.params;
 
-     if (!id || typeof id !== "string") {
-     throw new AppError(httpStatus.BAD_REQUEST,"Valid User ID is required!"); 
-     }
+    if (!id || typeof id !== "string") {
+      throw new AppError(httpStatus.BAD_REQUEST, "Valid User ID is required!");
+    }
     const { status } = req.body;
-    
 
     const result = await updateUserStatusInDB(id, status);
 
@@ -49,24 +55,41 @@ export const getAllBookings = catchAsync(
   },
 );
 
-export const createCategory = catchAsync(async (req: Request, res: Response) => {
-  const result = await createCategoryInDB(req.body);
+export const createCategory = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await createCategoryInDB(req.body);
 
-  sendResponse(res, {
-    success: true,
-    statusCode: httpStatus.CREATED,
-    message: "Category created successfully",
-    data: result,
-  });
-});
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.CREATED,
+      message: "Category created successfully",
+      data: result,
+    });
+  },
+);
 
-export const getAllCategories = catchAsync(async (req: Request, res: Response) => {
-  const result = await getAllCategoriesFromDB();
+export const getAllCategories = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await getAllCategoriesFromDB();
 
-  sendResponse(res, {
-    success: true,
-    statusCode: httpStatus.OK,
-    message: "Categories retrieved successfully",
-    data: result,
-  });
-});
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.OK,
+      message: "Categories retrieved successfully",
+      data: result,
+    });
+  },
+);
+
+export const getAdminDashboardStats = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await getAdminDashboardStatsFromDB();
+
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.OK,
+      message: "Admin dashboard statistics retrieved successfully",
+      data: result,
+    });
+  },
+);

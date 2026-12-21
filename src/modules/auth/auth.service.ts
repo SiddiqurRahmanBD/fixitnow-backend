@@ -7,6 +7,14 @@ import httpStatus from "http-status";
 import { Role } from "../../../prisma/generated/prisma/enums";
 
 export async function registerUser(payload: RegisterUserPayload) {
+  // Role validation
+  if (payload.role !== Role.CUSTOMER && payload.role !== Role.TECHNICIAN) {
+    throw new AppError(
+      httpStatus.FORBIDDEN,
+      "You cannot register with this role",
+    );
+  }
+
   const existingUser = await prisma.user.findUnique({
     where: { email: payload.email },
   });
@@ -16,7 +24,6 @@ export async function registerUser(payload: RegisterUserPayload) {
   }
 
   const hashedPassword = await bcrypt.hash(payload.password, 10);
-
 
   const user = await prisma.user.create({
     data: {
@@ -64,6 +71,9 @@ export async function loginUser(payload: LoginUserPayload) {
 
   if (!isPasswordMatched) {
     throw new AppError(httpStatus.UNAUTHORIZED, "Invalid Email and Password");
+  }
+  if (user.status === "BLOCKED") {
+    throw new AppError(httpStatus.FORBIDDEN, "Your account is blocked");
   }
   const safeUser = {
     id: user.id,

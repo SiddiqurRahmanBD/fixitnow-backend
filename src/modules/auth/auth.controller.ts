@@ -4,7 +4,6 @@ import { sendResponse } from "../../utils/send-response";
 import httpStatus from "http-status";
 import { getmeUser, loginUser, registerUser } from "./auth.service";
 
-
 export const register = catchAsync(async (req: Request, res: Response) => {
   const result = await registerUser(req.body);
   sendResponse(res, {
@@ -92,5 +91,26 @@ export const getme = catchAsync(async (req: Request, res: Response) => {
     statusCode: httpStatus.OK,
     message: "User profile retrieved successfully",
     data: result,
+  });
+});
+
+export const logout = catchAsync(async (req: Request, res: Response) => {
+  const isProduction = process.env.NODE_ENV === "production";
+
+  const cookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? ("none" as const) : ("lax" as const),
+    path: "/",
+  };
+
+  res.clearCookie("accessToken", cookieOptions);
+  res.clearCookie("refreshToken", cookieOptions);
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "User logged out successfully",
+    data: null,
   });
 });

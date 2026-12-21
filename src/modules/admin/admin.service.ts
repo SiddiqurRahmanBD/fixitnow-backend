@@ -89,3 +89,23 @@ export const getAllCategoriesFromDB = async () => {
   });
 };
 
+export const getAdminDashboardStatsFromDB = async () => {
+  const [totalUsers, totalTechnicians, totalBookings, totalServices] =
+    await Promise.all([
+      prisma.user.count(),
+      prisma.user.count({
+        where: {
+          role: "TECHNICIAN",
+        },
+      }),
+      prisma.booking.count(),
+      prisma.service.count(),
+    ]);
+
+  return {
+    totalUsers,
+    totalTechnicians,
+    totalBookings,
+    totalServices,
+  };
+};
