@@ -4,10 +4,14 @@ import { sendResponse } from "../../utils/send-response";
 import httpStatus from "http-status";
 import {
   createCategoryInDB,
+  createServiceInDB,
+  deleteServiceFromDB,
   getAdminDashboardStatsFromDB,
   getAllBookingsFromDB,
   getAllCategoriesFromDB,
+  getAllServicesFromDB,
   getAllUsersFromDB,
+  updateServiceInDB,
   updateUserStatusInDB,
 } from "./admin.service";
 import { AppError } from "../../utils/app-error";
@@ -89,6 +93,79 @@ export const getAdminDashboardStats = catchAsync(
       success: true,
       statusCode: httpStatus.OK,
       message: "Admin dashboard statistics retrieved successfully",
+      data: result,
+    });
+  },
+);
+
+
+export const createService = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await createServiceInDB(req.body);
+
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.CREATED,
+      message: "Service created successfully",
+      data: result,
+    });
+  },
+);
+
+export const getAllServices = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await getAllServicesFromDB();
+
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.OK,
+      message: "Services retrieved successfully",
+      data: result,
+    });
+  },
+);
+
+// Update Service
+export const updateService = catchAsync(
+  async (req: Request, res: Response) => {
+    const { id } = req.params;
+
+    if (!id || typeof id !== "string") {
+      throw new AppError(
+        httpStatus.BAD_REQUEST,
+        "Valid Service ID is required!",
+      );
+    }
+
+    const result = await updateServiceInDB(id, req.body);
+
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.OK,
+      message: "Service updated successfully",
+      data: result,
+    });
+  },
+);
+
+// Delete Service
+export const deleteService = catchAsync(
+  async (req: Request, res: Response) => {
+    const { id } = req.params;
+
+    if (!id || typeof id !== "string") {
+      throw new AppError(
+        httpStatus.BAD_REQUEST,
+        "Valid Service ID is required!",
+      );
+    }
+
+    const result = await deleteServiceFromDB(id);
+
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.OK,
+      message: "Service deleted successfully",
       data: result,
     });
   },

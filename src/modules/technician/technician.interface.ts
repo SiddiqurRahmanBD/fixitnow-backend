@@ -1,7 +1,7 @@
 export type TTechnicianProfileUpdateInput = {
   bio?: string;
   skills?: string[];
-  experience?: number;
+  experience?: string ;
   pricing?: number;
   categoryId?: string;
   availabilitySlots?: { slot: string }[];

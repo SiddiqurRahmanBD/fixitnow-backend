@@ -2,7 +2,14 @@ import { catchAsync } from "../../utils/catch-async";
 import type { Request, Response } from "express";
 import { sendResponse } from "../../utils/send-response";
 import httpStatus from "http-status";
-import { getmeUser, loginUser, registerUser } from "./auth.service";
+import {
+    changeMyPassword,
+  getmeUser,
+  loginUser,
+  registerUser,
+  updateMyProfile,
+} from "./auth.service";
+import { AppError } from "../../utils/app-error";
 
 export const register = catchAsync(async (req: Request, res: Response) => {
   const result = await registerUser(req.body);
@@ -114,3 +121,39 @@ export const logout = catchAsync(async (req: Request, res: Response) => {
     data: null,
   });
 });
+
+export const updateProfile = catchAsync(async (req: Request, res: Response) => {
+  const userId = req.user?.id;
+
+  if (!userId) {
+    throw new AppError(httpStatus.UNAUTHORIZED, "User not authenticated");
+  }
+
+  const result = await updateMyProfile(userId, req.body);
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Profile updated successfully",
+    data: result,
+  });
+});
+
+export const changePassword = catchAsync(
+  async (req: Request, res: Response) => {
+    const userId = req.user?.id;
+
+    if (!userId) {
+      throw new AppError(httpStatus.UNAUTHORIZED, "User not authenticated");
+    }
+
+    const result = await changeMyPassword(userId, req.body);
+
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.OK,
+      message: "Password changed successfully",
+      data: result,
+    });
+  },
+);

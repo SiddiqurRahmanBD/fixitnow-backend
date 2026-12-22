@@ -30,18 +30,16 @@ export const getAllServicesFromDB = async (filters: IServiceFilter) => {
     });
   }
 
-  if (location) {
-    andConditions.push({
-      technicianProfile: {
-        user: {
-          address: {
-            contains: location,
-            mode: "insensitive",
-          },
-        },
+if (location) {
+  andConditions.push({
+    technicianProfile: {
+      location: {
+        contains: location,
+        mode: "insensitive",
       },
-    });
-  }
+    },
+  });
+}
 
   const whereConditions =
     andConditions.length > 0 ? { AND: andConditions } : {};
@@ -153,7 +151,7 @@ export const getSingleServiceFromDB = async (id: string) => {
         include: {
           availabilities: {
             where: {
-              isAvailable: false,
+              isAvailable: true,
             },
             orderBy: {
               createdAt: "asc",

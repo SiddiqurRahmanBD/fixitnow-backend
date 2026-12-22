@@ -37,6 +37,7 @@ export type TechnicianProfileSumAggregateOutputType = {
 export type TechnicianProfileMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  bio: string | null
   experience: string | null
   pricing: number | null
   location: string | null
@@ -47,6 +48,7 @@ export type TechnicianProfileMinAggregateOutputType = {
 export type TechnicianProfileMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  bio: string | null
   experience: string | null
   pricing: number | null
   location: string | null
@@ -57,6 +59,7 @@ export type TechnicianProfileMaxAggregateOutputType = {
 export type TechnicianProfileCountAggregateOutputType = {
   id: number
   userId: number
+  bio: number
   skills: number
   experience: number
   pricing: number
@@ -78,6 +81,7 @@ export type TechnicianProfileSumAggregateInputType = {
 export type TechnicianProfileMinAggregateInputType = {
   id?: true
   userId?: true
+  bio?: true
   experience?: true
   pricing?: true
   location?: true
@@ -88,6 +92,7 @@ export type TechnicianProfileMinAggregateInputType = {
 export type TechnicianProfileMaxAggregateInputType = {
   id?: true
   userId?: true
+  bio?: true
   experience?: true
   pricing?: true
   location?: true
@@ -98,6 +103,7 @@ export type TechnicianProfileMaxAggregateInputType = {
 export type TechnicianProfileCountAggregateInputType = {
   id?: true
   userId?: true
+  bio?: true
   skills?: true
   experience?: true
   pricing?: true
@@ -196,6 +202,7 @@ export type technicianProfileGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type TechnicianProfileGroupByOutputType = {
   id: string
   userId: string
+  bio: string | null
   skills: string[]
   experience: string
   pricing: number
@@ -230,6 +237,7 @@ export type technicianProfileWhereInput = {
   NOT?: Prisma.technicianProfileWhereInput | Prisma.technicianProfileWhereInput[]
   id?: Prisma.StringFilter<"technicianProfile"> | string
   userId?: Prisma.StringFilter<"technicianProfile"> | string
+  bio?: Prisma.StringNullableFilter<"technicianProfile"> | string | null
   skills?: Prisma.StringNullableListFilter<"technicianProfile">
   experience?: Prisma.StringFilter<"technicianProfile"> | string
   pricing?: Prisma.FloatFilter<"technicianProfile"> | number
@@ -246,6 +254,7 @@ export type technicianProfileWhereInput = {
 export type technicianProfileOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
   skills?: Prisma.SortOrder
   experience?: Prisma.SortOrder
   pricing?: Prisma.SortOrder
@@ -265,6 +274,7 @@ export type technicianProfileWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.technicianProfileWhereInput | Prisma.technicianProfileWhereInput[]
   OR?: Prisma.technicianProfileWhereInput[]
   NOT?: Prisma.technicianProfileWhereInput | Prisma.technicianProfileWhereInput[]
+  bio?: Prisma.StringNullableFilter<"technicianProfile"> | string | null
   skills?: Prisma.StringNullableListFilter<"technicianProfile">
   experience?: Prisma.StringFilter<"technicianProfile"> | string
   pricing?: Prisma.FloatFilter<"technicianProfile"> | number
@@ -281,6 +291,7 @@ export type technicianProfileWhereUniqueInput = Prisma.AtLeast<{
 export type technicianProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
   skills?: Prisma.SortOrder
   experience?: Prisma.SortOrder
   pricing?: Prisma.SortOrder
@@ -300,6 +311,7 @@ export type technicianProfileScalarWhereWithAggregatesInput = {
   NOT?: Prisma.technicianProfileScalarWhereWithAggregatesInput | Prisma.technicianProfileScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"technicianProfile"> | string
   userId?: Prisma.StringWithAggregatesFilter<"technicianProfile"> | string
+  bio?: Prisma.StringNullableWithAggregatesFilter<"technicianProfile"> | string | null
   skills?: Prisma.StringNullableListFilter<"technicianProfile">
   experience?: Prisma.StringWithAggregatesFilter<"technicianProfile"> | string
   pricing?: Prisma.FloatWithAggregatesFilter<"technicianProfile"> | number
@@ -310,6 +322,7 @@ export type technicianProfileScalarWhereWithAggregatesInput = {
 
 export type technicianProfileCreateInput = {
   id?: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -326,6 +339,7 @@ export type technicianProfileCreateInput = {
 export type technicianProfileUncheckedCreateInput = {
   id?: string
   userId: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -340,6 +354,7 @@ export type technicianProfileUncheckedCreateInput = {
 
 export type technicianProfileUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -356,6 +371,7 @@ export type technicianProfileUpdateInput = {
 export type technicianProfileUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -371,6 +387,7 @@ export type technicianProfileUncheckedUpdateInput = {
 export type technicianProfileCreateManyInput = {
   id?: string
   userId: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -381,6 +398,7 @@ export type technicianProfileCreateManyInput = {
 
 export type technicianProfileUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -392,6 +410,7 @@ export type technicianProfileUpdateManyMutationInput = {
 export type technicianProfileUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -416,6 +435,7 @@ export type StringNullableListFilter<$PrismaModel = never> = {
 export type technicianProfileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
   skills?: Prisma.SortOrder
   experience?: Prisma.SortOrder
   pricing?: Prisma.SortOrder
@@ -431,6 +451,7 @@ export type technicianProfileAvgOrderByAggregateInput = {
 export type technicianProfileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
   experience?: Prisma.SortOrder
   pricing?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -441,6 +462,7 @@ export type technicianProfileMaxOrderByAggregateInput = {
 export type technicianProfileMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
   experience?: Prisma.SortOrder
   pricing?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -556,6 +578,7 @@ export type technicianProfileUncheckedUpdateOneWithoutUserNestedInput = {
 
 export type technicianProfileCreateWithoutAvailabilitiesInput = {
   id?: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -571,6 +594,7 @@ export type technicianProfileCreateWithoutAvailabilitiesInput = {
 export type technicianProfileUncheckedCreateWithoutAvailabilitiesInput = {
   id?: string
   userId: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -600,6 +624,7 @@ export type technicianProfileUpdateToOneWithWhereWithoutAvailabilitiesInput = {
 
 export type technicianProfileUpdateWithoutAvailabilitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -615,6 +640,7 @@ export type technicianProfileUpdateWithoutAvailabilitiesInput = {
 export type technicianProfileUncheckedUpdateWithoutAvailabilitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -628,6 +654,7 @@ export type technicianProfileUncheckedUpdateWithoutAvailabilitiesInput = {
 
 export type technicianProfileCreateWithoutBookingsInput = {
   id?: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -643,6 +670,7 @@ export type technicianProfileCreateWithoutBookingsInput = {
 export type technicianProfileUncheckedCreateWithoutBookingsInput = {
   id?: string
   userId: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -672,6 +700,7 @@ export type technicianProfileUpdateToOneWithWhereWithoutBookingsInput = {
 
 export type technicianProfileUpdateWithoutBookingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -687,6 +716,7 @@ export type technicianProfileUpdateWithoutBookingsInput = {
 export type technicianProfileUncheckedUpdateWithoutBookingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -700,6 +730,7 @@ export type technicianProfileUncheckedUpdateWithoutBookingsInput = {
 
 export type technicianProfileCreateWithoutReviewsInput = {
   id?: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -715,6 +746,7 @@ export type technicianProfileCreateWithoutReviewsInput = {
 export type technicianProfileUncheckedCreateWithoutReviewsInput = {
   id?: string
   userId: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -744,6 +776,7 @@ export type technicianProfileUpdateToOneWithWhereWithoutReviewsInput = {
 
 export type technicianProfileUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -759,6 +792,7 @@ export type technicianProfileUpdateWithoutReviewsInput = {
 export type technicianProfileUncheckedUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -772,6 +806,7 @@ export type technicianProfileUncheckedUpdateWithoutReviewsInput = {
 
 export type technicianProfileCreateWithoutServicesInput = {
   id?: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -787,6 +822,7 @@ export type technicianProfileCreateWithoutServicesInput = {
 export type technicianProfileUncheckedCreateWithoutServicesInput = {
   id?: string
   userId: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -816,6 +852,7 @@ export type technicianProfileUpdateToOneWithWhereWithoutServicesInput = {
 
 export type technicianProfileUpdateWithoutServicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -831,6 +868,7 @@ export type technicianProfileUpdateWithoutServicesInput = {
 export type technicianProfileUncheckedUpdateWithoutServicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -844,6 +882,7 @@ export type technicianProfileUncheckedUpdateWithoutServicesInput = {
 
 export type technicianProfileCreateWithoutUserInput = {
   id?: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -858,6 +897,7 @@ export type technicianProfileCreateWithoutUserInput = {
 
 export type technicianProfileUncheckedCreateWithoutUserInput = {
   id?: string
+  bio?: string | null
   skills?: Prisma.technicianProfileCreateskillsInput | string[]
   experience: string
   pricing: number
@@ -888,6 +928,7 @@ export type technicianProfileUpdateToOneWithWhereWithoutUserInput = {
 
 export type technicianProfileUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -902,6 +943,7 @@ export type technicianProfileUpdateWithoutUserInput = {
 
 export type technicianProfileUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.technicianProfileUpdateskillsInput | string[]
   experience?: Prisma.StringFieldUpdateOperationsInput | string
   pricing?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -975,6 +1017,7 @@ export type TechnicianProfileCountOutputTypeCountAvailabilitiesArgs<ExtArgs exte
 export type technicianProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  bio?: boolean
   skills?: boolean
   experience?: boolean
   pricing?: boolean
@@ -992,6 +1035,7 @@ export type technicianProfileSelect<ExtArgs extends runtime.Types.Extensions.Int
 export type technicianProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  bio?: boolean
   skills?: boolean
   experience?: boolean
   pricing?: boolean
@@ -1004,6 +1048,7 @@ export type technicianProfileSelectCreateManyAndReturn<ExtArgs extends runtime.T
 export type technicianProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  bio?: boolean
   skills?: boolean
   experience?: boolean
   pricing?: boolean
@@ -1016,6 +1061,7 @@ export type technicianProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.T
 export type technicianProfileSelectScalar = {
   id?: boolean
   userId?: boolean
+  bio?: boolean
   skills?: boolean
   experience?: boolean
   pricing?: boolean
@@ -1024,7 +1070,7 @@ export type technicianProfileSelectScalar = {
   updatedAt?: boolean
 }
 
-export type technicianProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "skills" | "experience" | "pricing" | "location" | "createdAt" | "updatedAt", ExtArgs["result"]["technicianProfile"]>
+export type technicianProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bio" | "skills" | "experience" | "pricing" | "location" | "createdAt" | "updatedAt", ExtArgs["result"]["technicianProfile"]>
 export type technicianProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   services?: boolean | Prisma.technicianProfile$servicesArgs<ExtArgs>
@@ -1052,6 +1098,7 @@ export type $technicianProfilePayload<ExtArgs extends runtime.Types.Extensions.I
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
+    bio: string | null
     skills: string[]
     experience: string
     pricing: number
@@ -1488,6 +1535,7 @@ export interface Prisma__technicianProfileClient<T, Null = never, ExtArgs extend
 export interface technicianProfileFieldRefs {
   readonly id: Prisma.FieldRef<"technicianProfile", 'String'>
   readonly userId: Prisma.FieldRef<"technicianProfile", 'String'>
+  readonly bio: Prisma.FieldRef<"technicianProfile", 'String'>
   readonly skills: Prisma.FieldRef<"technicianProfile", 'String[]'>
   readonly experience: Prisma.FieldRef<"technicianProfile", 'String'>
   readonly pricing: Prisma.FieldRef<"technicianProfile", 'Float'>

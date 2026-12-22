@@ -109,3 +109,133 @@ export const getAdminDashboardStatsFromDB = async () => {
     totalServices,
   };
 };
+
+export const createServiceInDB = async (payload: {
+  name: string;
+  description?: string;
+  price: number;
+  categoryId: string;
+  technicianProfileId: string;
+}) => {
+  const result = await prisma.service.create({
+    data: {
+      name: payload.name,
+      description: payload.description || "",
+      price: Number(payload.price),
+      categoryId: payload.categoryId,
+      technicianProfileId: payload.technicianProfileId,
+    },
+    include: {
+      category: true,
+      technicianProfile: {
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return result;
+};
+
+export const getAllServicesFromDB = async () => {
+  const result = await prisma.service.findMany({
+    include: {
+      category: true,
+      technicianProfile: {
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+            },
+          },
+        },
+      },
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+
+  return result;
+};
+
+// Update Service
+export const updateServiceInDB = async (
+  id: string,
+  payload: {
+    name?: string;
+    description?: string;
+    price?: number;
+    categoryId?: string;
+    technicianProfileId?: string;
+  },
+) => {
+  const existingService = await prisma.service.findUnique({
+    where: { id },
+  });
+
+  if (!existingService) {
+    throw new AppError(404, "Service not found");
+  }
+
+  const result = await prisma.service.update({
+    where: { id },
+    data: {
+      ...(payload.name !== undefined && { name: payload.name }),
+      ...(payload.description !== undefined && {
+        description: payload.description,
+      }),
+      ...(payload.price !== undefined && {
+        price: Number(payload.price),
+      }),
+      ...(payload.categoryId !== undefined && {
+        categoryId: payload.categoryId,
+      }),
+      ...(payload.technicianProfileId !== undefined && {
+        technicianProfileId: payload.technicianProfileId,
+      }),
+    },
+    include: {
+      category: true,
+      technicianProfile: {
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return result;
+};
+
+// Delete Service
+export const deleteServiceFromDB = async (id: string) => {
+  const existingService = await prisma.service.findUnique({
+    where: { id },
+  });
+
+  if (!existingService) {
+    throw new AppError(404, "Service not found");
+  }
+
+  const result = await prisma.service.delete({
+    where: { id },
+  });
+
+  return result;
+};

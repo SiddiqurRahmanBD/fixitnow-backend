@@ -1141,6 +1141,7 @@ export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeo
 export const TechnicianProfileScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  bio: 'bio',
   skills: 'skills',
   experience: 'experience',
   pricing: 'pricing',

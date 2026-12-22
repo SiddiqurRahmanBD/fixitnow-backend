@@ -2,7 +2,7 @@ import { BookingStatus } from "../../../prisma/generated/prisma/enums";
 import prisma from "../../lib/prisma";
 import { AppError } from "../../utils/app-error";
 import type {
-    ITechnicianFilterRequest,
+  ITechnicianFilterRequest,
   TTechnicianProfileUpdateInput,
   TUpdateAvailabilityInput,
   TUpdateBookingStatusInput,
@@ -25,16 +25,25 @@ export const updateProfileIntoDB = async (
   let profile;
 
   if (isProfileExist) {
+    // profile = await prisma.technicianProfile.update({
+    //   where: { userId },
+    //   data: profileData,
+    // });
     profile = await prisma.technicianProfile.update({
       where: { userId },
-      data: profileData,
+      data: {
+        ...profileData,
+        ...(profileData.experience !== undefined && {
+          experience: String(profileData.experience),
+        }),
+      },
     });
   } else {
     profile = await prisma.technicianProfile.create({
       data: {
         userId,
         skills: profileData.skills || [],
-        experience: profileData.experience || 0,
+        experience: String(profileData.experience ?? 0),
         pricing: profileData.pricing || 0.0,
         location: profileData.location,
       },
@@ -92,28 +101,33 @@ export const updateAvailabilityIntoDB = async (
     throw new AppError(httpStatus.NOT_FOUND, "Technician profile not found!");
   }
 
-  const slots = (payload.availabilities || []) as any[];
+  const slots = payload.availabilities || [];
 
+  // Remove existing availability slots
   await prisma.availability.deleteMany({
     where: {
       technicianProfileId: technicianProfile.id,
-      isAvailable: false,
     },
   });
 
-  await prisma.availability.createMany({
-    data: slots.map((item) => ({
-      technicianProfileId: technicianProfile.id,
-      slot: item.slot,
-      startTime: new Date(item.startTime),
-      endTime: new Date(item.endTime),
-      isAvailable: true,
-    })),
-  });
+  // Create new availability slots
+  if (slots.length > 0) {
+    await prisma.availability.createMany({
+      data: slots.map((item) => ({
+        technicianProfileId: technicianProfile.id,
+        slot: item.slot,
+        startTime: new Date(item.startTime),
+        endTime: new Date(item.endTime),
+        isAvailable: true,
+      })),
+    });
+  }
 
   return await prisma.technicianProfile.findUnique({
     where: { userId },
-    include: { availabilities: true },
+    include: {
+      availabilities: true,
+    },
   });
 };
 
@@ -223,7 +237,9 @@ export const updateBookingStatusInDB = async (
   return result;
 };
 
-export const getAllTechniciansFromDB = async (filters: ITechnicianFilterRequest) => {
+export const getAllTechniciansFromDB = async (
+  filters: ITechnicianFilterRequest,
+) => {
   const { searchTerm, categoryId, location, minPrice, maxPrice, rating } =
     filters;
   const andConditions: any[] = [];
@@ -267,7 +283,7 @@ export const getAllTechniciansFromDB = async (filters: ITechnicianFilterRequest)
   });
 
   let result = technicians.map((tech) => {
-    const bookingsWithReviews = tech.bookings.filter((b) => b.review!== null);
+    const bookingsWithReviews = tech.bookings.filter((b) => b.review !== null);
     const totalRating = bookingsWithReviews.reduce(
       (sum, b) => sum + (b.review?.rating || 0),
       0,
@@ -306,8 +322,55 @@ export const getSingleTechnicianFromDB = async (id: string) => {
   });
 
   if (!technician) {
-    throw new AppError(httpStatus.NOT_FOUND,"Technician profile not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Technician profile not found");
   }
 
   return technician;
+};
+
+export const getMyProfileFromDB = async (userId: string) => {
+  const profile = await prisma.technicianProfile.findUnique({
+    where: { userId },
+    include: {
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+        },
+      },
+      services: true,
+      availabilities: true,
+    },
+  });
+
+  if (!profile) {
+    throw new AppError(httpStatus.NOT_FOUND, "Technician profile not found!");
+  }
+
+  return profile;
+};
+
+export const getMyServicesFromDB = async (userId: string) => {
+  const technicianProfile = await prisma.technicianProfile.findUnique({
+    where: { userId },
+  });
+
+  if (!technicianProfile) {
+    throw new AppError(httpStatus.NOT_FOUND, "Technician profile not found!");
+  }
+
+  const services = await prisma.service.findMany({
+    where: {
+      technicianProfileId: technicianProfile.id,
+    },
+    include: {
+      category: true,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+
+  return services;
 };

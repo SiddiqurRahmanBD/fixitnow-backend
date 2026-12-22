@@ -106,3 +106,99 @@ export async function getmeUser(userId: string) {
   }
   return user;
 }
+export async function updateMyProfile(
+  userId: string,
+  payload: {
+    name?: string;
+    email?: string;
+  },
+) {
+  const existingUser = await prisma.user.findUnique({
+    where: { id: userId },
+  });
+
+  if (!existingUser) {
+    throw new AppError(httpStatus.NOT_FOUND, "User not found");
+  }
+
+  if (payload.email && payload.email !== existingUser.email) {
+    const emailExists = await prisma.user.findUnique({
+      where: { email: payload.email },
+    });
+
+    if (emailExists) {
+      throw new AppError(httpStatus.BAD_REQUEST, "Email already exists");
+    }
+  }
+
+  const updatedUser = await prisma.user.update({
+    where: { id: userId },
+    data: {
+      ...(payload.name !== undefined && { name: payload.name }),
+      ...(payload.email !== undefined && { email: payload.email }),
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      status: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  return updatedUser;
+}
+
+export async function changeMyPassword(
+  userId: string,
+  payload: {
+    currentPassword: string;
+    newPassword: string;
+  },
+) {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+  });
+
+  if (!user) {
+    throw new AppError(httpStatus.NOT_FOUND, "User not found");
+  }
+
+  const isPasswordMatched = await bcrypt.compare(
+    payload.currentPassword,
+    user.password,
+  );
+
+  if (!isPasswordMatched) {
+    throw new AppError(httpStatus.BAD_REQUEST, "Current password is incorrect");
+  }
+
+  if (payload.newPassword.length < 8) {
+    throw new AppError(
+      httpStatus.BAD_REQUEST,
+      "New password must be at least 8 characters",
+    );
+  }
+
+  if (payload.currentPassword === payload.newPassword) {
+    throw new AppError(
+      httpStatus.BAD_REQUEST,
+      "New password must be different from current password",
+    );
+  }
+
+  const hashedPassword = await bcrypt.hash(payload.newPassword, 10);
+
+  await prisma.user.update({
+    where: { id: userId },
+    data: {
+      password: hashedPassword,
+    },
+  });
+
+  return {
+    message: "Password changed successfully",
+  };
+}

@@ -1,7 +1,12 @@
 import { Router } from "express";
 import { auth } from "../../middleware/auth";
 import { Role } from "../../../prisma/generated/prisma/enums";
-import { cancelBooking, createBooking, getBookingDetails, getMyBookings } from "./booking.controller";
+import {
+  cancelBooking,
+  createBooking,
+  getBookingDetails,
+  getMyBookings,
+} from "./booking.controller";
 
 const bookingRouter = Router();
 
