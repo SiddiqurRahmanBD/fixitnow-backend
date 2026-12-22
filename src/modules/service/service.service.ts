@@ -6,6 +6,7 @@ export const getAllServicesFromDB = async (filters: IServiceFilter) => {
     filters;
 
   const andConditions: any[] = [];
+
   if (searchTerm) {
     andConditions.push({
       name: {
@@ -16,9 +17,7 @@ export const getAllServicesFromDB = async (filters: IServiceFilter) => {
   }
 
   if (categoryId) {
-    andConditions.push({
-      categoryId,
-    });
+    andConditions.push({ categoryId });
   }
 
   if (minPrice || maxPrice) {
@@ -30,116 +29,87 @@ export const getAllServicesFromDB = async (filters: IServiceFilter) => {
     });
   }
 
-if (location) {
-  andConditions.push({
-    technicianProfile: {
-      location: {
-        contains: location,
-        mode: "insensitive",
+  if (location) {
+    andConditions.push({
+      technicianProfile: {
+        location: {
+          contains: location,
+          mode: "insensitive",
+        },
       },
-    },
-  });
-}
+    });
+  }
 
   const whereConditions =
     andConditions.length > 0 ? { AND: andConditions } : {};
 
-  // const services = await prisma.service.findMany({
-  //   where: whereConditions,
-  //   include: {
-  //     category: true,
-  //     technicianProfile: {
-  //       include: {
-  //         user: true,
-  //         bookings: {
-  //           include: {
-  //             review: true,
-  //           },
-  //         },
-  //       },
-  //     },
-  //   },
-  // });
+  const services = await prisma.service.findMany({
+    where: whereConditions,
+    include: {
+      category: true,
 
-  // let result = services.map((service) => {
-  //   const bookingsWithReviews = service.technicianProfile.bookings.filter(
-  //     (b) => b.reviews.length > 0,
-  //   );
+      technicianProfile: {
+        select: {
+          id: true,
+          skills: true,
+          experience: true,
+          pricing: true,
+          location: true,
 
-  //   const totalRating = bookingsWithReviews.reduce(
-  //     (sum, b) =>
-  //       sum +
-  //       b.reviews.reduce((reviewSum, review) => reviewSum + review.rating, 0),
-  //     0,
-  //   );
+          // Only public technician information
+          user: {
+            select: {
+              name: true,
+            },
+          },
 
-  //   const totalReviews = bookingsWithReviews.reduce(
-  //     (count, b) => count + b.reviews.length,
-  //     0,
-  //   );
-
-  //   const avgRating = totalReviews > 0 ? totalRating / totalReviews : 0;
-
-  //   return {
-  //     ...service,
-  //     averageRating: avgRating,
-  //   };
-  // });
-
-  // if (rating) {
-  //   const targetRating = parseFloat(rating);
-  //   result = result.filter((service) => service.averageRating >= targetRating);
-  // }
-
-  // return result;
-    const services = await prisma.service.findMany({
-      where: whereConditions,
-      include: {
-        category: true,
-        technicianProfile: {
-          include: {
-            user: true,
-            bookings: {
-              include: {
-                review: true,
+          // Only review ratings for calculation
+          bookings: {
+            select: {
+              review: {
+                select: {
+                  rating: true,
+                },
               },
             },
           },
         },
       },
-    });
+    },
+  });
 
-    let result = services.map((service) => {
-      const bookingsWithReviews = service.technicianProfile.bookings.filter(
-        (b) => b.review !== null,
-      );
+  let result = services.map((service) => {
+    const { bookings, ...technicianProfile } = service.technicianProfile;
 
-      const totalRating = bookingsWithReviews.reduce(
-        (sum, b) => sum + (b.review?.rating || 0),
-        0,
-      );
+    const bookingsWithReviews = bookings.filter(
+      (booking) => booking.review !== null,
+    );
 
-      const avgRating =
-        bookingsWithReviews.length > 0
-          ? totalRating / bookingsWithReviews.length
-          : 0;
+    const totalRating = bookingsWithReviews.reduce(
+      (sum, booking) => sum + (booking.review?.rating || 0),
+      0,
+    );
 
-      return {
-        ...service,
-        averageRating: avgRating,
-      };
-    });
+    const averageRating =
+      bookingsWithReviews.length > 0
+        ? totalRating / bookingsWithReviews.length
+        : 0;
 
-    if (rating) {
-      const targetRating = parseFloat(rating);
-      result = result.filter(
-        (service) => service.averageRating >= targetRating,
-      );
-    }
+    return {
+      ...service,
+      technicianProfile,
+      averageRating,
+    };
+  });
 
-    return result;
+  if (rating) {
+    const targetRating = parseFloat(rating);
+
+    result = result.filter((service) => service.averageRating >= targetRating);
+  }
+
+  return result;
 };
-
 export const getSingleServiceFromDB = async (id: string) => {
   const result = await prisma.service.findUnique({
     where: {
